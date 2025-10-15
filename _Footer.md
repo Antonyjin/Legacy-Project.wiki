@@ -1,0 +1,1 @@
+© CoinLegacy Inc. — Legacy OCaml Restoration · Contact: antonyjin@epitech.eu · Version: v1.0 (EN)
