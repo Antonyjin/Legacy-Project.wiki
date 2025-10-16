@@ -122,17 +122,17 @@ Golden tests validate that OCaml behavior remains stable:
 
 This will:
 - Export GEDCOM from `test.gwb`
-- Start `gwd` and fetch home pages (EN + FR), person page (Charles Windsor), family page, calendar page, first name list, surname list, statistics page, and descendant list (Elizabeth Windsor)
+- Start `gwd` and fetch home pages (EN + FR), person page (Charles Windsor), family page, calendar page, first name list, surname list, statistics page, descendant list (Elizabeth Windsor), and ancestor list (Charles Windsor)
 - Verify person page contains required fields (name, person, id markers)
 - Verify first name and surname lists are alphabetically sorted with counts
 - Verify statistics page contains base stats (person count, family count, distribution)
-- Verify descendant list contains hierarchical structure
+- Verify descendant and ancestor lists contain hierarchical structures
 - Normalize volatile data (random IDs, ages, timestamps, NBSP)
 - Compare normalized outputs against stored references in `tests/golden/goldens/v1/`
 
 If tests fail, review `tests/golden/reports/diff.txt` to confirm changes are intentional.
 
-**Manual Smoke Test**  
+**Manual Smoke Test**
 For ad-hoc testing:
 - Build binaries
 - Spin up gwd on a test port

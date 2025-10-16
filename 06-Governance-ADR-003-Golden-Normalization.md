@@ -100,5 +100,5 @@ sed 's/\xC2\xA0/ /g' "$RAW" | \
 - [Test Policy](03-Quality-Test-Policy)
 - [Test Protocols](03-Quality-Test-Protocols)
 - [Product Runbook](02-Product-Runbook)
-- Related issues: #86 (GEDCOM import roundtrip), #91 (family page golden), #84 (calendar page golden), #5 (first name list golden), #6 (surname list golden), #7 (statistics page golden), #93 (descendant list golden)
+- Related issues: #86 (GEDCOM import roundtrip), #91 (family page golden), #84 (calendar page golden), #5 (first name list golden), #6 (surname list golden), #7 (statistics page golden), #93 (descendant list golden), #9 (ancestor list golden)
 
