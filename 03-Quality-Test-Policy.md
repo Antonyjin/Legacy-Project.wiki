@@ -19,7 +19,7 @@ This policy integrates quality across the lifecycle for GeneWeb. Core behavior m
 - **Dual-run tests**: For migrated slices, run OCaml and Python in parallel and assert identical outputs.
 
 ## Coverage Expectations
-- **Golden tests**: 7 page types (home EN/FR, person, family, calendar, first names, surnames) + GEDCOM export + import roundtrip.
+- **Golden tests**: 10 page types (home EN/FR, person, family, calendar, first names, surnames, statistics, descendants, ancestors) + GEDCOM export + import roundtrip = 12 total golden tests.
 - **Integration tests**: Home, person, FR localization, logging, GEDCOM export (5 smoke checks).
 - **Functional tests**: End-to-end user workflows (to be implemented).
 - **Unit tests**: Critical utility functions (to be implemented).
