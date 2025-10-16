@@ -10,10 +10,12 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 
 2) Functional (Golden)
 - GEDCOM roundtrip: export from `test.gwb` -> normalize (remove timestamps) -> compare to golden.
-- HTML rendering: GET home page (EN + FR) and person page from gwd -> normalize (remove random IDs, query times, dice icons, whitespace) -> compare to golden.
+- HTML rendering: GET home page (EN + FR), person page, and family page from gwd -> normalize (remove random IDs, query times, dice icons, ages, whitespace) -> compare to golden.
 - Script: `scripts/golden/run_golden.sh` with `create` or `validate` mode.
 - Goldens stored in `tests/golden/goldens/v1/` (versioned folder).
 - Person page validates presence of key fields (name, person, id markers) as per issue #49.
+- Family page validates parents, marriage info, and children list as per issue #91.
+- **Normalization**: Converts UTF-8 non-breaking spaces (`\xC2\xA0`) to regular spaces, collapses multiple spaces, masks age variations, removes random IDs/times/dice. Critical for cross-environment stability.
 
 3) Integration (Smoke: runs on every push)
 - Boot gwd on a test port and run runtime checks:

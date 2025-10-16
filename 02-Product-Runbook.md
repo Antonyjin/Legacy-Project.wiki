@@ -100,6 +100,9 @@ tar -czf backup-$(date +%F).tgz bases/BASENAME
   - **Solutions**: Configure a Sosa root via `gwsetup` (production), or skip these routes in CI/testing.
   - **Note**: CI smoke tests check only home and person pages; tree/search require manual setup.
   - **Documentation**: See `docs/Issues/ISSUE_50_SKIPPED.md` and `docs/Issues/ISSUE_51_SKIPPED.md` for detailed analysis.
+- **Golden test failures (whitespace differences)**: GeneWeb HTML uses UTF-8 non-breaking spaces (`\xC2\xA0`) which vary between environments.
+  - **Solution**: Golden script converts NBSP to regular spaces before comparison.
+  - **Regenerate**: Run `./scripts/golden/run_golden.sh create` if intentional changes are made.
 
 ## Deterministic Settings and CI Smoke Test
 
