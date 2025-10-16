@@ -34,6 +34,7 @@ Implement **multi-stage normalization pipeline** in `scripts/golden/run_golden.s
    - Query times: `q_time = 0.007` → `q_time = TIME`
    - Dice icons: `fa-dice-one` → `fa-dice-RANDOM`
    - Ages: `28,092 days old` → `AGE_DAYS old`, `76 years, 10 months` → `AGE_YMD old`
+   - Timestamps: `<h3>Thursday - 08:55:59</h3>` → `<h3>Thursday - HH:MM:SS</h3>` (calendar page only, not HTML comments)
 
 **Implementation**:
 ```bash
@@ -99,5 +100,5 @@ sed 's/\xC2\xA0/ /g' "$RAW" | \
 - [Test Policy](03-Quality-Test-Policy)
 - [Test Protocols](03-Quality-Test-Protocols)
 - [Product Runbook](02-Product-Runbook)
-- Related issues: #86 (GEDCOM import roundtrip), #91 (family page golden)
+- Related issues: #86 (GEDCOM import roundtrip), #91 (family page golden), #84 (calendar page golden)
 
