@@ -122,9 +122,9 @@ Golden tests validate that OCaml behavior remains stable:
 
 This will:
 - Export GEDCOM from `test.gwb`
-- Start `gwd` and fetch home pages (EN + FR), person page (Charles Windsor), family page, calendar page, and first name list
+- Start `gwd` and fetch home pages (EN + FR), person page (Charles Windsor), family page, calendar page, first name list, and surname list
 - Verify person page contains required fields (name, person, id markers)
-- Verify first name list is alphabetically sorted with counts
+- Verify first name and surname lists are alphabetically sorted with counts
 - Normalize volatile data (random IDs, ages, timestamps, NBSP)
 - Compare normalized outputs against stored references in `tests/golden/goldens/v1/`
 
