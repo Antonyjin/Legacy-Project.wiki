@@ -22,12 +22,13 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 - Goldens stored in `tests/golden/goldens/v1/` (versioned folder).
 - **Coverage**:
   - GEDCOM roundtrip: export from `test.gwb` -> normalize (remove timestamps) -> compare to golden.
-  - HTML rendering: GET home page (EN + FR), person page, family page, calendar page, first name list, and surname list from gwd -> normalize (remove random IDs, query times, dice icons, ages, timestamps, whitespace) -> compare to golden.
+  - HTML rendering: GET home page (EN + FR), person page, family page, calendar page, first name list, surname list, and statistics page from gwd -> normalize (remove random IDs, query times, dice icons, ages, timestamps, whitespace) -> compare to golden.
   - Person page validates presence of key fields (name, person, id markers) as per issue #49.
   - Family page validates parents, marriage info, and children list as per issue #91.
   - Calendar page validates birthday/anniversary rendering with normalized timestamps as per issue #84.
   - First name list validates alphabetical ordering and counts as per issue #5.
   - Surname list validates alphabetical ordering and counts as per issue #6.
+  - Statistics page validates base stats (person count, family count, distribution) as per issue #7.
 - **Normalization**: Converts UTF-8 non-breaking spaces (`\xC2\xA0`) to regular spaces, collapses multiple spaces, masks age variations, timestamps (HH:MM:SS), removes random IDs/times/dice. Critical for cross-environment stability.
 
 4) Integration Tests (IT / Smoke: runs on every push)
