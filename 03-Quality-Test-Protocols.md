@@ -4,23 +4,33 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 
 ## Suites
 
-1) Unit
+1) Unit Tests (UT)
 - Scope: pure functions and small modules.
 - Outcome: fast feedback; mocks/stubs as needed.
+- Purpose: Verify individual units of code work correctly in isolation.
 
-2) Functional (Golden)
-- GEDCOM roundtrip: export from `test.gwb` -> normalize (remove timestamps) -> compare to golden.
-- HTML rendering: GET home page (EN + FR), person page, family page, calendar page, first name list, and surname list from gwd -> normalize (remove random IDs, query times, dice icons, ages, timestamps, whitespace) -> compare to golden.
+2) Functional Tests (FT)
+- Scope: End-to-end user-facing features and workflows.
+- Outcome: Validates complete user scenarios work as expected.
+- Purpose: Test features from a user's perspective (e.g., import GEDCOM, search person, generate report).
+- Examples: Full GEDCOM import workflow, user registration flow, privacy settings enforcement.
+
+3) Golden Tests (Regression Lock)
+- Scope: Capture and freeze legacy OCaml behavior for regression detection.
+- Technique: Snapshot current outputs (GEDCOM, HTML) and compare against frozen references.
 - Script: `scripts/golden/run_golden.sh` with `create` or `validate` mode.
 - Goldens stored in `tests/golden/goldens/v1/` (versioned folder).
-- Person page validates presence of key fields (name, person, id markers) as per issue #49.
-- Family page validates parents, marriage info, and children list as per issue #91.
-- Calendar page validates birthday/anniversary rendering with normalized timestamps as per issue #84.
-- First name list validates alphabetical ordering and counts as per issue #5.
-- Surname list validates alphabetical ordering and counts as per issue #6.
+- **Coverage**:
+  - GEDCOM roundtrip: export from `test.gwb` -> normalize (remove timestamps) -> compare to golden.
+  - HTML rendering: GET home page (EN + FR), person page, family page, calendar page, first name list, and surname list from gwd -> normalize (remove random IDs, query times, dice icons, ages, timestamps, whitespace) -> compare to golden.
+  - Person page validates presence of key fields (name, person, id markers) as per issue #49.
+  - Family page validates parents, marriage info, and children list as per issue #91.
+  - Calendar page validates birthday/anniversary rendering with normalized timestamps as per issue #84.
+  - First name list validates alphabetical ordering and counts as per issue #5.
+  - Surname list validates alphabetical ordering and counts as per issue #6.
 - **Normalization**: Converts UTF-8 non-breaking spaces (`\xC2\xA0`) to regular spaces, collapses multiple spaces, masks age variations, timestamps (HH:MM:SS), removes random IDs/times/dice. Critical for cross-environment stability.
 
-3) Integration (Smoke: runs on every push)
+4) Integration Tests (IT / Smoke: runs on every push)
 - Boot gwd on a test port and run runtime checks:
   - ✅ Home page: HTTP 200 + "GeneWeb" marker (issue #48)
   - ✅ Person page (Charles Windsor): HTTP 200 + name/person/id markers (issue #49)
@@ -32,7 +42,7 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
   - **Note**: Tree and search pages require Sosa reference configuration (via gwsetup) and are skipped in CI for the minimal test database. See `docs/Issues/ISSUE_50_SKIPPED.md` and `docs/Issues/ISSUE_51_SKIPPED.md` for details.
   - On failure, tail of `gwd.out` is printed for debugging
 
-4) Performance
+5) Performance Tests
 - Import time and memory for S, M, L GEDCOM datasets.
 - Page load latency under light concurrency (smoke).
 

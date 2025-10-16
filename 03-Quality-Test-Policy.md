@@ -5,21 +5,24 @@ This policy integrates quality across the lifecycle for GeneWeb. Core behavior m
 ## Lifecycle Integration
 - Design: decisions recorded via ADRs; risks tracked in Risk Register.
 - Build: reproducible builds (project-local opam switch, pinned OCaml and dependencies).
-- Test: unit, functional (golden), integration (HTTP), performance.
+- Test: unit (UT), functional (FT), golden (regression lock), integration (IT/smoke), performance.
 - Deploy: release gates; artifacts are immutable and versioned.
 - Operate: logs, metrics, reproducible re-runs (run manifest).
 
 ## Strategy and Targets
-- Unit tests: small OCaml modules and utilities.
-- Functional tests (golden): GEDCOM import/export parity; stable HTML snippet snapshots (home page EN/FR, person page). Normalize outputs (sorted lists, trimmed whitespace, normalized date formats, random IDs, query times) before comparison and store goldens under a versioned folder.
-- Integration tests: gwd on a test port; HTTP checks for key routes (home, person, search) and privacy banners.
-- Performance tests: import time and page latency for S, M, L datasets.
-- Contract tests: enforce the Compatibility Contract (schemas, encodings, sorting, exit codes).
-- Dual-run tests: for migrated slices, run OCaml and Python in parallel and assert identical outputs.
+- **Unit tests (UT)**: Small OCaml modules and utilities.
+- **Functional tests (FT)**: End-to-end user workflows (e.g., complete GEDCOM import, user registration, privacy enforcement).
+- **Golden tests (Regression Lock)**: Freeze legacy OCaml behavior by snapshotting outputs (GEDCOM exports, HTML pages). Normalize outputs (sorted lists, trimmed whitespace, normalized dates, random IDs, query times, NBSP) before comparison. Store goldens under versioned folder (`tests/golden/goldens/v1/`).
+- **Integration tests (IT)**: gwd on a test port; HTTP checks for key routes (home, person) and runtime behavior.
+- **Performance tests**: Import time and page latency for S, M, L datasets.
+- **Contract tests**: Enforce the Compatibility Contract (schemas, encodings, sorting, exit codes).
+- **Dual-run tests**: For migrated slices, run OCaml and Python in parallel and assert identical outputs.
 
 ## Coverage Expectations
-- Behavior coverage for import, export, and rendering paths.
-- Key page types: home page (list view), person page (detail view with 200+ fields).
+- **Golden tests**: 7 page types (home EN/FR, person, family, calendar, first names, surnames) + GEDCOM export + import roundtrip.
+- **Integration tests**: Home, person, FR localization, logging, GEDCOM export (5 smoke checks).
+- **Functional tests**: End-to-end user workflows (to be implemented).
+- **Unit tests**: Critical utility functions (to be implemented).
 - Edge cases: encodings, duplicates, malformed records, very large trees.
 - Privacy rules: "hide living persons" verified in pages and exports.
 
@@ -36,7 +39,7 @@ This policy integrates quality across the lifecycle for GeneWeb. Core behavior m
 
 ## Pass/Fail Gates
 A change is release-eligible only if:
-1) All suites pass (unit, functional, integration, performance)
+1) All suites pass (unit, functional, golden, integration, performance)
 2) No open S1 or S2 defects
 3) Security scans clean (see Security Audit)
 4) Docs updated (Runbook, ADRs) where required
