@@ -10,21 +10,29 @@ This policy integrates quality across the lifecycle for GeneWeb. Core behavior m
 - Operate: logs, metrics, reproducible re-runs (run manifest).
 
 ## Strategy and Targets
-- **Unit tests (UT)**: Small OCaml modules and utilities.
-- **Functional tests (FT)**: End-to-end user workflows (e.g., complete GEDCOM import, user registration, privacy enforcement).
-- **Golden tests (Regression Lock)**: Freeze legacy OCaml behavior by snapshotting outputs (GEDCOM exports, HTML pages). Normalize outputs (sorted lists, trimmed whitespace, normalized dates, random IDs, query times, NBSP) before comparison. Store goldens under versioned folder (`tests/golden/goldens/v1/`).
-- **Integration tests (IT)**: gwd on a test port; HTTP checks for key routes (home, person) and runtime behavior.
+- **Unit tests (UT)**: 
+  - **Python tests ONLY**: Test OCaml behavior via HTTP/CLI interfaces. Black-box testing of individual functions. 10 tests planned (issues #97-106). These serve as behavioral specifications for Python migration. **No OCaml unit tests will be implemented.**
+- **Functional tests (FT)**: 
+  - **Python tests ONLY**: Test complete user scenarios via HTTP/browser. 10 tests planned (issues #122-126, #132-136). Language-agnostic, validate behavior regardless of implementation. These test end-to-end workflows like navigation, search, GEDCOM roundtrip.
+- **Golden tests (Regression Lock)**: Freeze legacy OCaml behavior by snapshotting outputs (GEDCOM exports, HTML pages). Normalize outputs (sorted lists, trimmed whitespace, normalized dates, random IDs, query times, NBSP) before comparison. Store goldens under versioned folder (`tests/golden/goldens/v1/`). **12 tests implemented** (100% coverage of OCaml baseline).
+- **Integration tests (IT)**: 
+  - **Smoke tests (existing)**: Basic shell script smoke tests already implemented (5 tests) in CI.
+  - **Python tests ONLY**: Test component integration (server + DB + templates + HTTP). 10 tests planned (issues #107-116). Validate that components work together correctly.
 - **Performance tests**: Import time and page latency for S, M, L datasets.
 - **Contract tests**: Enforce the Compatibility Contract (schemas, encodings, sorting, exit codes).
-- **Dual-run tests**: For migrated slices, run OCaml and Python in parallel and assert identical outputs.
+- **Dual-run tests (Migration Validation)**: For migrated slices, run OCaml and Python in parallel and assert identical outputs. Golden Master tests serve this purpose.
 
 ## Coverage Expectations
-- **Golden tests**: 10 page types (home EN/FR, person, family, calendar, first names, surnames, statistics, descendants, ancestors) + GEDCOM export + import roundtrip = 12 total golden tests.
-- **Integration tests**: Home, person, FR localization, logging, GEDCOM export (5 smoke checks).
-- **Functional tests**: End-to-end user workflows (to be implemented).
-- **Unit tests**: Critical utility functions (to be implemented).
+- **Golden tests**: 10 page types (home EN/FR, person, family, calendar, first names, surnames, statistics, descendants, ancestors) + GEDCOM export + import roundtrip. **12 tests = 100% complete**.
+- **Integration tests (Smoke)**: Home, person, FR localization, logging, GEDCOM export (5 smoke checks). **100% complete**.
+- **Python Unit Tests**: 10 tests covering HTTP params, name normalization, dates, numbers, strings, GEDCOM, encoding, files. Target: >80% coverage. **Status**: Issues created, implementation in Week 1.
+- **Python Integration Tests**: 10 tests covering server lifecycle, API routes, database, HTML generation, i18n, GEDCOM export/import, logging, auth, performance. Target: >80% coverage. **Status**: Issues created, implementation in Week 1-2.
+- **Python Functional Tests**: 10 tests covering navigation, search, person page, relationships, calendar, statistics, GEDCOM roundtrip, data modification, privacy, i18n. Target: >70% coverage. **Status**: Issues created, implementation in Week 2-3.
+- **Migration**: 10 functions (name_lower, name_strip, roman_of_arabian, HTTP params, date validation, date comparison, string utils, number format, URL encoding, HTML escaping). **Status**: Issues created, implementation in Week 2-3.
 - Edge cases: encodings, duplicates, malformed records, very large trees.
 - Privacy rules: "hide living persons" verified in pages and exports.
+
+**Overall Target**: 30+ Python tests implemented by October 29, 2024 (defense date).
 
 ## Non-Regression
 - Golden files are versioned (normalized GEDCOM; normalized HTML snippets).

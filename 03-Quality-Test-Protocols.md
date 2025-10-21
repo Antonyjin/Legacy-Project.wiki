@@ -58,7 +58,6 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 
 | ID     | Suite       | Title                    | Input            | Steps                              | Expected                              | Status |
 |--------|-------------|--------------------------|------------------|------------------------------------|---------------------------------------|--------|
-| UNIT-1 | Unit        | Parse date util          | inline samples   | call parse_date on cases           | parsed values                          | ❌ Not impl |
 | FUN-1  | Functional  | GEDCOM export parity     | test.gwb         | export -> normalize -> compare     | matches expected_export.ged.norm       | ✅ Done |
 | FUN-2  | Functional  | Home page rendering (EN) | test.gwb         | GET http://localhost:PORT/test     | matches expected_home.html.norm        | ✅ Done |
 | FUN-3  | Functional  | Home page rendering (FR) | test.gwb         | GET with ?lang=fr                  | matches expected_home_fr.html.norm     | ✅ Done |
@@ -66,7 +65,44 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 | INT-2  | Integration | Person page check        | test.gwb         | GET /?p=Charles&n=Windsor          | 200 status, name/person/id markers     | ✅ Done (#49) |
 | INT-3  | Integration | Tree page check          | test.gwb         | GET /?m=TP&n=I1                    | 200 status, tree rendered              | ⏭️ Skipped (#50) |
 | INT-4  | Integration | Search check             | test.gwb         | GET /?m=LR&v=John                  | 200 status, results present            | ⏭️ Skipped (#51) |
-| PERF-1 | Performance | Medium import timing     | medium.ged       | import and time                    | t <= 60s and memory <= 1GB             | ❌ Not impl |
+
+## Python Tests (Phase 2 - IN PROGRESS)
+
+### Python Unit Tests (UT-PY-001 to 010)
+**Purpose**: Test individual OCaml functions via black-box HTTP/CLI interaction. These tests validate OCaml behavior and serve as specifications for Python migration.
+
+**Examples**:
+- UT-PY-002: HTTP parameter parsing (test `?p=Charles&n=Windsor`)
+- UT-PY-003: Name normalization (test case-insensitive search)
+- UT-PY-004: Date validation (test leap years, invalid dates)
+
+**Implementation**: Python pytest calling OCaml binaries via `requests` or subprocess.  
+**Coverage Target**: >80%  
+**Status**: Issues #97-106 created, implementation in Week 1.
+
+### Python Integration Tests (IT-PY-001 to 010)
+**Purpose**: Test component integration (server + database + templates + HTTP).
+
+**Examples**:
+- IT-PY-001: Server lifecycle (start, respond, shutdown)
+- IT-PY-002: API routes (all major endpoints return 200)
+- IT-PY-003: Database access (read persons, families)
+
+**Implementation**: Python pytest with server orchestration.  
+**Coverage Target**: >80%  
+**Status**: Issues #107-116 created, implementation in Week 1-2.
+
+### Python Functional Tests (FT-PY-001 to 010)
+**Purpose**: End-to-end user workflows, language-agnostic.
+
+**Examples**:
+- FT-PY-001: Tree navigation (click through family tree)
+- FT-PY-002: Person search (search, click result, verify page)
+- FT-PY-007: GEDCOM roundtrip (export, import, compare)
+
+**Implementation**: Python pytest simulating user interactions.  
+**Coverage Target**: >70%  
+**Status**: Issues #122-126, #132-136 created, implementation in Week 2-3.
 
 ## Naming and Layout
 
@@ -79,9 +115,29 @@ tests/
 │   │   └── expected_home_fr.html.norm
 │   ├── reports/                 # validation diffs
 │   └── tmp/                     # temporary test artifacts
-├── unit/                        # (future) unit tests
-├── integration/                 # (future) integration tests
-└── performance/                 # (future) performance tests
+├── python/                      # Python test suite (ONLY test framework used)
+│   ├── unit/                    # UT-PY-001 to 010 (black-box unit tests)
+│   ├── integration/             # IT-PY-001 to 010 (component integration)
+│   ├── functional/              # FT-PY-001 to 010 (end-to-end workflows)
+│   └── conftest.py              # pytest configuration
+└── performance/                 # (future) performance tests (if time permits)
+```
+
+**Python Test Execution**:
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Run all Python tests
+pytest tests/python/ -v
+
+# Run specific suite
+pytest tests/python/unit/ -v
+pytest tests/python/integration/ -v
+pytest tests/python/functional/ -v
+
+# With coverage
+pytest tests/python/ --cov=tests --cov-report=html
 ```
 
 ## Golden Update Procedure
