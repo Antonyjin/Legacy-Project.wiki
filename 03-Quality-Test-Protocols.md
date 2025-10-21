@@ -71,14 +71,21 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 ### Python Unit Tests (UT-PY-001 to 010)
 **Purpose**: Test individual OCaml functions via black-box HTTP/CLI interaction. These tests validate OCaml behavior and serve as specifications for Python migration.
 
-**Examples**:
-- UT-PY-002: HTTP parameter parsing (test `?p=Charles&n=Windsor`)
-- UT-PY-003: Name normalization (test case-insensitive search)
-- UT-PY-004: Date validation (test leap years, invalid dates)
+**Infrastructure** (UT-PY-001): ✅ COMPLETED
+- pytest configuration (`pytest.ini`)
+- Coverage setup (`.coveragerc`, target >80%)
+- Shared fixtures (`tests/python/conftest.py`)
+- Test directory structure (`unit/`, `integration/`, `functional/`)
+- First passing test: `test_setup.py` (8/8 tests pass)
 
-**Implementation**: Python pytest calling OCaml binaries via `requests` or subprocess.  
+**Examples**:
+- UT-PY-002: Name normalization (test case-insensitive search, phonetic matching)
+- UT-PY-003: URL parsing (test parameter encoding, special characters)
+- UT-PY-004: Date formatting (test leap years, invalid dates, age calculation)
+
+**Implementation**: Python pytest calling OCaml binaries via `requests` HTTP client.  
 **Coverage Target**: >80%  
-**Status**: Issues #97-106 created, implementation in Week 1.
+**Status**: Infrastructure complete (#97 ✅), tests #98-106 in progress.
 
 ### Python Integration Tests (IT-PY-001 to 010)
 **Purpose**: Test component integration (server + database + templates + HTTP).
@@ -128,16 +135,28 @@ tests/
 # Install dependencies
 pip install -r requirements.txt
 
+# Verify pytest infrastructure
+pytest tests/python/unit/test_setup.py -v  # Should show 8 passed
+
 # Run all Python tests
 pytest tests/python/ -v
 
 # Run specific suite
-pytest tests/python/unit/ -v
-pytest tests/python/integration/ -v
-pytest tests/python/functional/ -v
+pytest tests/python/unit/ -v           # Unit tests
+pytest tests/python/integration/ -v    # Integration tests
+pytest tests/python/functional/ -v     # Functional tests
+
+# Run by marker
+pytest -m unit                         # Only unit tests
+pytest -m integration                  # Only integration tests
+pytest -m "not slow"                   # Skip slow tests
 
 # With coverage
-pytest tests/python/ --cov=tests --cov-report=html
+pytest tests/python/ --cov=tests/python --cov-report=html
+open tests/python/htmlcov/index.html
+
+# Parallel execution (faster)
+pytest tests/python/ -n auto
 ```
 
 ## Golden Update Procedure
