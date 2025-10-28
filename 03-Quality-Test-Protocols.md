@@ -78,14 +78,16 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 - Test directory structure (`unit/`, `integration/`, `functional/`)
 - First passing test: `test_setup.py` (8/8 tests pass)
 
-**Examples**:
-- UT-PY-002: Name normalization (test case-insensitive search, phonetic matching)
-- UT-PY-003: URL parsing (test parameter encoding, special characters)
-- UT-PY-004: Date formatting (test leap years, invalid dates, age calculation)
+**Completed Tests**:
+- ✅ UT-PY-002 (#98): HTTP Parameter Parsing - 25 tests (URL encoding, special characters, edge cases)
+- ✅ UT-PY-003 (#99): Name Normalization - 6 tests (case-insensitive search, display formatting)
+- ✅ UT-PY-004 (#100): Date Validation - 26 tests (calendars, boundaries, BCE dates, compression)
+
+**Remaining Tests**: UT-PY-005 to 010 (URL parsing extended, date formatting, string utils, GEDCOM, privacy, base config, localization)
 
 **Implementation**: Python pytest calling OCaml binaries via `requests` HTTP client.  
 **Coverage Target**: >80%  
-**Status**: Infrastructure complete (#97 ✅), tests #98-106 in progress.
+**Status**: Infrastructure complete (#97 ✅), 57/~150 tests implemented (3/10 test files complete).
 
 ### Python Integration Tests (IT-PY-001 to 010)
 **Purpose**: Test component integration (server + database + templates + HTTP).
