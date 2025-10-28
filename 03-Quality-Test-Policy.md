@@ -26,13 +26,13 @@ This policy integrates quality across the lifecycle for GeneWeb. Core behavior m
 - **Golden tests**: 10 page types (home EN/FR, person, family, calendar, first names, surnames, statistics, descendants, ancestors) + GEDCOM export + import roundtrip. **12 tests = 100% complete**.
 - **Integration tests (Smoke)**: Home, person, FR localization, logging, GEDCOM export (5 smoke checks). **100% complete**.
 - **Python Unit Tests**: 10 test files covering HTTP params, name normalization, dates, numbers, strings, GEDCOM, encoding, files. Target: >80% coverage. **Status**: 3/10 complete (57 tests implemented: UT-PY-002=25, UT-PY-003=6, UT-PY-004=26). ✅ Week 1 on track.
-- **Python Integration Tests**: 10 tests covering server lifecycle, API routes, database, HTML generation, i18n, GEDCOM export/import, logging, auth, performance. Target: >80% coverage. **Status**: 2/10 complete (21 tests: IT-PY-001=12, IT-PY-002=9). ✅ Week 1 on track.
+- **Python Integration Tests**: 10 tests covering server lifecycle, API routes, database, HTML generation, i18n, GEDCOM export/import, logging, auth, performance. Target: >80% coverage. **Status**: 3/10 complete (28 tests: IT-PY-001=12, IT-PY-002=9, IT-PY-003=7). ✅ Week 1 on track.
 - **Python Functional Tests**: 10 tests covering navigation, search, person page, relationships, calendar, statistics, GEDCOM roundtrip, data modification, privacy, i18n. Target: >70% coverage. **Status**: Issues created, implementation in Week 2-3.
 - **Migration**: 10 functions (name_lower, name_strip, roman_of_arabian, HTTP params, date validation, date comparison, string utils, number format, URL encoding, HTML escaping). **Status**: Issues created, implementation in Week 2-3.
 - Edge cases: encodings, duplicates, malformed records, very large trees.
 - Privacy rules: "hide living persons" verified in pages and exports.
 
-**Overall Progress**: 78 Python tests implemented (57 UT + 21 IT), target 30+ ✅ **EXCEEDED**. Defense: October 29, 2024.
+**Overall Progress**: 85 Python tests implemented (57 UT + 28 IT), target 30+ ✅ **EXCEEDED**. Defense: October 29, 2024.
 
 ## Non-Regression
 - Golden files are versioned (normalized GEDCOM; normalized HTML snippets).

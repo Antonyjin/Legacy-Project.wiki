@@ -99,7 +99,14 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 
 **Implementation**: Python pytest with server orchestration.  
 **Coverage Target**: >80%  
-**Status**: Issues #107-116 created, implementation in Week 1-2.
+**Status**: 28 tests implemented (IT-PY-001=12, IT-PY-002=9, IT-PY-003=7). ✅ Week 1 on track.
+
+**Key Learnings (IT-PY-003 Database Access)**:
+- OCaml `gwd` daemonizes: parent process exits immediately after forking
+- Solution: Check HTTP response instead of process status (`proc.poll()`)
+- Use `pkill` for reliable cleanup of all child processes
+- HTML comparison: Check semantic data (names, dates) instead of byte-by-byte HTML
+- Process management critical for preventing zombie process accumulation
 
 ### Python Functional Tests (FT-PY-001 to 010)
 **Purpose**: End-to-end user workflows, language-agnostic.
