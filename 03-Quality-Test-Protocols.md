@@ -66,7 +66,11 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 | INT-3  | Integration | Tree page check          | test.gwb         | GET /?m=TP&n=I1                    | 200 status, tree rendered              | ⏭️ Skipped (#50) |
 | INT-4  | Integration | Search check             | test.gwb         | GET /?m=LR&v=John                  | 200 status, results present            | ⏭️ Skipped (#51) |
 
-## Python Tests (Phase 2 - IN PROGRESS)
+## Python Tests (Phase 2 - ✅ COMPLETE for Foundation Utilities)
+
+**Status**: ✅ 10/10 utility functions migrated (MIG-001 through MIG-010)  
+**Test Coverage**: 322 utility tests, all passing  
+**CI Status**: Unit Tests + Integration Tests blocking (see ADR-007)
 
 ### Python Unit Tests (UT-PY-001 to 010)
 **Purpose**: Test individual OCaml functions via black-box HTTP/CLI interaction. These tests validate OCaml behavior and serve as specifications for Python migration.
