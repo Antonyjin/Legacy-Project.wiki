@@ -18,7 +18,7 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 3) Golden Tests (Regression Lock)
 - Scope: Capture and freeze legacy OCaml behavior for regression detection.
 - Technique: Snapshot current outputs (GEDCOM, HTML) and compare against frozen references.
-- Script: `scripts/golden/run_golden.sh` with `create` or `validate` mode.
+- Script: `scripts/golden/run_golden.sh` with `create` or `validate` mode (optional in CI; runs on‑demand by label/paths/workflow input).
 - Goldens stored in `tests/golden/goldens/v1/` (versioned folder).
 - **Coverage**:
   - GEDCOM roundtrip: export from `test.gwb` -> normalize (remove timestamps) -> compare to golden.
@@ -31,7 +31,8 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
   - Statistics page validates base stats (person count, family count, distribution) as per issue #7.
   - Descendant list validates hierarchical descendant structure as per issue #93.
   - Ancestor list validates hierarchical ancestor structure as per issue #9.
-- **Normalization**: Converts UTF-8 non-breaking spaces (`\xC2\xA0`) to regular spaces, collapses multiple spaces, masks age variations, timestamps (HH:MM:SS), removes random IDs/times/dice. Critical for cross-environment stability.
+- **Normalization**: Converts UTF‑8 non‑breaking spaces (`\xC2\xA0`) to regular spaces, collapses multiple spaces, masks age variations, timestamps (HH:MM:SS), removes random IDs/times/dice. Critical for cross‑environment stability.
+ - Determinism: set `LC_ALL=C.UTF-8` and `TZ=UTC`; pin routes needing dates (see [[06-Governance-ADR-011-Golden-Tests-Determinism]]).
 
 4) Integration Tests (IT / Smoke: runs on every push)
 - Boot gwd on a test port and run runtime checks:
@@ -66,11 +67,10 @@ This page defines suites, data, and example scenarios. Use synthetic or anonymiz
 | INT-3  | Integration | Tree page check          | test.gwb         | GET /?m=TP&n=I1                    | 200 status, tree rendered              | ⏭️ Skipped (#50) |
 | INT-4  | Integration | Search check             | test.gwb         | GET /?m=LR&v=John                  | 200 status, results present            | ⏭️ Skipped (#51) |
 
-## Python Tests (Phase 2 - ✅ COMPLETE for Foundation Utilities)
+## Python Tests (Foundation Utilities complete)
 
-**Status**: ✅ 10/10 utility functions migrated (MIG-001 through MIG-010)  
-**Test Coverage**: 322 utility tests, all passing  
-**CI Status**: Unit Tests + Integration Tests blocking (see ADR-007)
+**Status**: Foundation utilities migrated (MIG‑001 through MIG‑010).  
+**CI Status**: Unit + Integration tests are blocking; functional tests may be non‑blocking during development (see ADR‑007).
 
 ### Python Unit Tests (UT-PY-001 to 010)
 **Purpose**: Test individual OCaml functions via black-box HTTP/CLI interaction. These tests validate OCaml behavior and serve as specifications for Python migration.

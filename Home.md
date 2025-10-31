@@ -10,8 +10,8 @@ Restore, secure, test, and deploy the legacy OCaml genealogy suite **GeneWeb** w
 - Deployment playbook (provisioning, hardening, keys/passwords, network)
 - Deployment documentation (GDPR, delivery strategy, cross-department communication)
 
-## Timeline
-Defense window: October 20–24
+## Notes
+CI enforces quality gates plus unit and integration tests. Functional tests may be non‑blocking during development. Golden tests are optional and run on‑demand.
 
 ## Migration approach
 We will not modernize the UI initially. We stabilize GeneWeb (build, tests, security), then migrate small slices behind feature flags using a strangler pattern. Each slice ships with dual-run comparisons (OCaml vs Python), golden tests, performance checks, and a one-click rollback.
@@ -33,5 +33,6 @@ Start here: [[05-Deployment-Quick-Deploy]]
 - [[02-Product-Architecture]]
 - [[03-Quality-Test-Protocols]]
 - [[03-Quality-Security-Audit]]
+- [[05-Deployment-Security-Hardening]]
 - [[05-Deployment-Environments]]
 - [[06-Governance-ADR-Index]]
