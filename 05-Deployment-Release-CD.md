@@ -23,3 +23,10 @@ Use GitHub Environments → production with required reviewers to approve manual
 ## Rollback note
 
 Keep previous release tarballs. To revert, deploy the prior tag and/or flip feature flags OFF (see Feature Flags & Rollback).
+
+
+---
+
+### Finalization (Oct 2025)
+- CI/CD pipeline enforces Python quality gates and required tests; golden tests are optional and only run when requested or relevant.
+- Deployment notes updated for proxy + GeneWeb ports and admin access.

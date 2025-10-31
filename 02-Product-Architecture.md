@@ -41,3 +41,10 @@
 - Privacy leaks in pages or exports -> enable privacy options; test that living persons are hidden.
 - Encoding and legacy data quirks -> standardize on UTF-8 where possible; validate during import.
 - Corruption of Bases -> take backups before import/upgrade; verify integrity; restore procedures documented.
+
+---
+
+### Finalization (Oct 2025)
+- Python proxy in front of OCaml gwd/gwsetup (see [[06-Governance-ADR-009-Python-Proxy-Framework-Selection]]).
+- URL/redirect rewriting rules documented (see [[06-Governance-ADR-014-URL-Rewriting-Rules]]).
+- Semicolon query compatibility for gwsetup (see [[06-Governance-ADR-013-Query-String-Compatibility]]).

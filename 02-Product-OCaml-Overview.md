@@ -26,3 +26,9 @@ Our goal is to keep observable behavior unchanged while making the system builda
 
 ## Migration Note
 No front-end modernization in this phase. New logic may be introduced in Python behind feature flags, with strict parity to legacy behavior. See [[Compatibility Contract|02-Product/Compatibility-Contract]].
+
+---
+
+### Finalization (Oct 2025)
+- OCaml remains the authoritative backend; Python proxy introduced for routing and future migration.
+- Admin (gwsetup) routed via `/admin` through the proxy.

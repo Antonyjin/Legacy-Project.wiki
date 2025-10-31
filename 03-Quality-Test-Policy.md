@@ -65,3 +65,9 @@ Priorities P0..P3 set delivery urgency (decided by tech lead).
 ## Reporting
 - CI publishes JUnit/HTML reports, performance CSV, and golden diffs.
 - Weekly quality status: pass/fail trends, defect burn-down, top risks.
+
+---
+
+### Finalization (Oct 2025)
+- Golden reference strategy enforced in CI (see [[06-Governance-ADR-011-Golden-Tests-Determinism]] and [[06-Governance-ADR-003-Golden-Normalization]]).
+- Quality gates: Black, Ruff, Pylint, Mypy, Bandit (see [[06-Governance-ADR-007-CI-Quality-Gates]]).

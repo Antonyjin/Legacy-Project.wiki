@@ -34,7 +34,7 @@ GeneWeb/gw/ged2gwb input.ged -o GeneWeb/bases/demo
 
 ```bash
 export LC_ALL=C.UTF-8
-export USE_PY_SLICE=false # rollback default
+export TZ=UTC
 
 # macOS (bundled binaries)
 GeneWeb/gw/gwd -hd GeneWeb/gw -bd GeneWeb/bases -p 2317 -lang en
@@ -73,3 +73,9 @@ tar -xzf backup-YYYY-MM-DD.tgz -C .
 - Need HTTPS or public access -> use reverse proxy page
 - Need auto-start on boot -> use systemd page
 - Need stricter security -> use hardening page
+
+---
+
+### Finalization (Oct 2025)
+- Quick deploy includes Python proxy (2318) with `/admin` passthrough, gwd (2317), gwsetup (2316).
+- Security notes: do not expose `gwsetup` publicly; restrict by IP or tunnel; place `gwd` behind a reverse proxy with HTTPS if internet-facing.

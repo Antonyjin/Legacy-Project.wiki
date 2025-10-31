@@ -150,3 +150,11 @@ mkdir -p GeneWeb/bases
 GeneWeb/gw/ged2gwb input.ged -o GeneWeb/bases/demo
 GeneWeb/gw/gwd -bd GeneWeb/bases -p 2317 -lang en -base demo
 ```
+
+---
+
+### Finalization (Oct 2025)
+- Status: Finalized for production handoff (OCaml backend + Python proxy).
+- Admin access via proxy: `/admin` (see [[06-Governance-ADR-010-Admin-Access-Policy]]).
+- Golden tests stabilized; see [[06-Governance-ADR-011-Golden-Tests-Determinism]].
+- CI quality gates (Black/Ruff/Pylint/Mypy/Bandit); see [[06-Governance-ADR-007-CI-Quality-Gates]].

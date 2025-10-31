@@ -179,3 +179,9 @@ pytest tests/python/ -n auto
 4) Run `LC_ALL=C.UTF-8 TZ=UTC ./scripts/golden/run_golden.sh create` to update goldens
 5) Commit the new goldens with a clear message (e.g., "Update golden: fix date rendering")
 6) Re-run validate to confirm green
+
+---
+
+### Finalization (Oct 2025)
+- Execution procedures updated for OCaml backend with Python proxy.
+- Calendar routes pinned to deterministic dates in golden runner.
