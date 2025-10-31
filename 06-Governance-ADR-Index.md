@@ -10,6 +10,7 @@
 | ADR-006             | Utility Function Migration Approach       | Accepted  | 2025-10-20 |
 | ADR-007             | CI Quality Gates Strategy                  | Accepted  | 2025-10-20 |
 | ADR-008             | Golden Test Re-enablement Strategy        | Accepted  | 2025-10-20 |
+| ADR-009             | Python Proxy Framework Selection (Flask) | Accepted  | 2025-10-31 |
 
 Notes:
 - New ADRs: add a row here and link the page.
