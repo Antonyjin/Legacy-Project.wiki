@@ -27,6 +27,7 @@
   - [[05-Deployment-Feature-Flags-and-Rollback]]
   - [[05-Deployment-Release-CD]]
   - [[05-Deployment-GDPR-Compliance]]
+  - [[05-Deployment-Roadmap-DevOps]]
   - [[05-Deployment-Security-Hardening]]
 
 - **6. Governance**
