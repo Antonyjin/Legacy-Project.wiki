@@ -7,13 +7,17 @@ Goal: tiny Continuous Delivery. On tag push (e.g., v1.0.0), CI builds a tarball 
 2) CI builds `geneweb-vX.Y.Z.tgz` + `.sha256`, publishes to **GitHub Releases**
 3) (Optional) Manual "Deploy" job (click-to-run) uploads to your VM via SSH
 
-## Verifying a release locally
+## Verifying a release locally (proxy + gwd)
 
 ```bash
 # Download from GitHub Releases, then verify:
 sha256sum -c geneweb-vX.Y.Z.tgz.sha256
 tar -xzf geneweb-vX.Y.Z.tgz
-./bin/gwd -bd bases -p 2317 -lang en
+./bin/gwd -bd bases -p 2317 -lang en &
+
+# In another shell (with venv)
+BACKEND=ocaml FLASK_PORT=2318 python -m python_app.app &
+open http://localhost:2318/test
 ```
 
 ## Environment protection (recommendation)

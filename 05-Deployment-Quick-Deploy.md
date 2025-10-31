@@ -30,20 +30,20 @@ mkdir -p GeneWeb/bases
 GeneWeb/gw/ged2gwb input.ged -o GeneWeb/bases/demo
 ```
 
-## 4) Run locally
+## 4) Run locally (Python proxy + OCaml)
 
 ```bash
 export LC_ALL=C.UTF-8
 export TZ=UTC
 
-# macOS (bundled binaries)
-GeneWeb/gw/gwd -hd GeneWeb/gw -bd GeneWeb/bases -p 2317 -lang en
+# Start OCaml gwd backend on 2317
+GeneWeb/gw/gwd -hd GeneWeb/gw -bd GeneWeb/bases -p 2317 -lang en &
 
-# Linux (download binaries first, then)
-gw-linux/gw/gwd -hd GeneWeb/gw -bd GeneWeb/bases -p 2317 -lang en
+# Start Python proxy on 2318
+BACKEND=ocaml FLASK_PORT=2318 python -m python_app.app &
 ```
 
-Open `http://localhost:2317/test/?m=NG` (or `http://localhost:2317/base/?m=NG`)
+Open `http://localhost:2318/test/?m=NG` (proxy)
 
 ## 5) Backup and restore
 
