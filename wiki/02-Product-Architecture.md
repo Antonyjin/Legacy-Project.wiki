@@ -35,12 +35,13 @@
 - Reverse proxy in front of gwd for TLS and access control (optional).
 
 ## Risks and Mitigations
-## Ports
-- Historically: `gwsetup` 2316, `gwd` 2317
-- You can change with flags (see Runbook); ensure links and docs consistently use the chosen ports
 - Privacy leaks in pages or exports -> enable privacy options; test that living persons are hidden.
 - Encoding and legacy data quirks -> standardize on UTF-8 where possible; validate during import.
 - Corruption of Bases -> take backups before import/upgrade; verify integrity; restore procedures documented.
+
+## Ports
+- Historically: `gwsetup` 2316, `gwd` 2317
+- You can change with flags (see Runbook); ensure links and docs consistently use the chosen ports
 
 ---
 
